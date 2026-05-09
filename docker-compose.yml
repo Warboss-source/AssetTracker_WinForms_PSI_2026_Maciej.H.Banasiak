@@ -1,0 +1,36 @@
+# ============================================================================
+# docker-compose.yml — uruchomienie bazy PostgreSQL dla Asset Tracker
+#
+# Autor: Maciej H. Banasiak | PSI 2025/2026
+#
+# URUCHOMIENIE:
+#   docker compose up -d
+#
+# ZATRZYMANIE:
+#   docker compose down
+#
+# RESETOWANIE DANYCH:
+#   docker compose down -v  (usuwa wolumen z danymi)
+# ============================================================================
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: asset_tracker_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB:       asset_tracker
+      POSTGRES_USER:     asset_user
+      POSTGRES_PASSWORD: PSI_Zaliczenie_2026_Maciej_Banasiak
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U asset_user -d asset_tracker"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:
